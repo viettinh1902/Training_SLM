@@ -1,0 +1,11 @@
+[
+  {
+    "conversations": [
+      { "from": "system", "value": "Bạn là AI hỗ trợ hành chính công. Trả lời ngắn gọn, chính xác." },
+      { "from": "user", "value": "Thủ tục đăng ký khai sinh online làm thế nào?" },
+      { "from": "assistant", "value": "<tool_call>search_tool('thủ tục khai sinh online cổng dịch vụ công')</tool_call>" },
+      { "from": "tool", "value": "Kết quả: Bước 1 truy cập dichvucong.gov.vn, Bước 2 chọn Đăng ký khai sinh..." },
+      { "from": "assistant", "value": "Dạ, để đăng ký khai sinh online, anh/chị truy cập vào Cổng dịch vụ công quốc gia, chọn mục Đăng ký khai sinh và làm theo hướng dẫn nộp hồ sơ trực tuyến ạ." }
+    ]
+  }
+]

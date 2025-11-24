@@ -1,0 +1,9 @@
+[
+  {
+    "conversations": [
+      { "from": "system", "value": "Trích xuất thông tin người dân thành JSON." },
+      { "from": "user", "value": "Anh tên là Đỗ Viết Tình, số điện thoại 0364966461, anh muốn hỏi về thủ tục đăng ký hôn nhân." },
+      { "from": "assistant", "value": "```json\n{\n  \"name\": \"Đỗ Viết Tình\",\n  \"phone\": \"0909123456\",\n  \"topic\": \"đăng ký hôn nhân\"\n}\n```" }
+    ]
+  }
+]

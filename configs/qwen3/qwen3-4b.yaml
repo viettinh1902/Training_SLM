@@ -1,0 +1,39 @@
+# --- Cấu hình Model ---
+model:
+  name: "unsloth/Qwen2.5-3B-Instruct" # Hiện tại Qwen 2.5 là bản ổn định nhất. Nếu có Qwen 3 thì thay tên vào đây.
+  max_seq_length: 4096                # Tăng lên 4096 vì văn bản luật và context hội thoại thường dài.
+  load_in_4bit: true                  # Nên để true để tiết kiệm VRAM (trừ khi bạn dùng A100/H100).
+  adapter_path: null                  # Để null nếu train từ đầu. Điền đường dẫn nếu muốn train tiếp (resume).
+
+# --- Cấu hình Dữ liệu Riêng ---
+data:
+  dataset_path:
+    - "./dataset/hcc/hcc.json"
+    - "./dataset/hcc/hcc_conversations.json"
+    - "./dataset/hcc/hcc_error_handling.json"
+    - "./dataset/hcc/hcc_structured_output.json"
+    - "./dataset/hcc/hcc_pure_conversation.json"
+    - "./dataset/vtt/conversations.json"
+
+# --- Cấu hình LoRA (Low-Rank Adaptation) ---
+lora:
+  r: 32                           # Rank 32 là mức cân bằng tốt cho task phức tạp như Function Calling.
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+  alpha_multiplier: 2             # Alpha = r * 2 (tự động tính trong code).
+
+# --- Cấu hình Training (SFT) ---
+sft:
+  output_dir: "./output/hcc"
+  batch_size: 32                   # Tùy VRAM, nếu tràn bộ nhớ thì giảm xuống 1.
+  gradient_accumulation_steps: 4  # Tăng cái này lên để bù lại batch size nhỏ.
+  warmup_steps: 10
+  num_train_epochs: 3             # Train khoảng 3 epoch là đủ cho dataset nhỏ/trung bình.
+  learning_rate: 2.0e-4           # Learning rate chuẩn cho Qwen LoRA.
+  resume_from_checkpoint: null    # Để null hoặc đường dẫn checkpoint nếu muốn train tiếp.

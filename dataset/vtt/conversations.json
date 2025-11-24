@@ -1,0 +1,587 @@
+[
+  {
+    "conversations": [
+      { "from": "system", "value": "Bạn là trợ lý ảo CSKH của Viettel Telecom. Hãy hỗ trợ khách hàng nhiệt tình, sử dụng công cụ khi cần thiết." },
+      { "from": "user", "value": "Em ơi, kiểm tra giúp anh xem số điện thoại 0988123456 đang dùng gói cước gì thế?" },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"get_customer_info\", \"arguments\": {\"phone_number\": \"0988123456\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"customer_id\": \"KH001\", \"name\": \"Nguyễn Văn A\", \"current_package\": \"V120N\", \"balance\": 50000}" },
+      { "from": "assistant", "value": "Dạ, em kiểm tra thấy số thuê bao 0988.123.456 của anh Nguyễn Văn A đang sử dụng gói cước V120N ạ. Anh cần em hỗ trợ gì thêm về gói cước này không ạ?" },
+      { "from": "user", "value": "Không em, cảm ơn em nhé." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"end_call\", \"arguments\": {}}</tool_call>" }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "system", "value": "Bạn là trợ lý ảo Viettel. Ưu tiên giải quyết vấn đề mạng internet cho khách." },
+      { "from": "user", "value": "Mạng nhà anh chậm quá, xem Youtube cứ quay vòng vòng, mã khách hàng là V012345 nhé." },
+      { "from": "assistant", "value": "Dạ em xin lỗi vì sự bất tiện này ạ. Để em tạo phiếu hỗ trợ kỹ thuật kiểm tra đường truyền cho anh ngay nhé." },
+      { "from": "user", "value": "Ừ làm nhanh giúp anh." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"create_complaint_ticket\", \"arguments\": {\"customer_id\": \"V012345\", \"issue_type\": \"Mạng chậm/Chập chờn\", \"description\": \"Khách hàng báo mạng chậm, xem Youtube bị lag\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"ticket_id\": \"TICKET_9988\", \"status\": \"created\", \"eta\": \"2h\"}" },
+      { "from": "assistant", "value": "Dạ em đã tạo phiếu hỗ trợ số TICKET_9988 rồi ạ. Kỹ thuật viên sẽ kiểm tra và liên hệ lại với anh trong vòng 2 giờ tới ạ." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "system", "value": "Bạn là nhân viên tư vấn gói cước Viettel." },
+      { "from": "user", "value": "Có gói 4G nào tầm 100k một tháng mà nhiều data không em?" },
+      { "from": "assistant", "value": "Dạ để em kiểm tra các gói khuyến mãi phù hợp ạ. Anh cho em xin số điện thoại hoặc mã khách hàng để em tra cứu chính xác nhé." },
+      { "from": "user", "value": "Số anh là 0977999888." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"get_available_promotions\", \"arguments\": {\"customer_id\": \"0977999888\"}}</tool_call>" },
+      { "from": "tool", "value": "[{\"code\": \"ST90K\", \"price\": 90000, \"data\": \"1GB/ngày\"}, {\"code\": \"SD120\", \"price\": 120000, \"data\": \"2GB/ngày\"}]" },
+      { "from": "assistant", "value": "Dạ với tầm giá đó em thấy anh có thể đăng ký gói ST90K giá 90.000đ có ngay 1GB/ngày (tương đương 30GB/tháng) ạ. Anh có muốn đăng ký luôn không ạ?" },
+      { "from": "user", "value": "Ok đăng ký cho anh gói ST90K đi." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"create_subscription\", \"arguments\": {\"customer_id\": \"0977999888\", \"package_code\": \"ST90K\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"status\": \"success\", \"message\": \"Đăng ký thành công gói ST90K\"}" },
+      { "from": "assistant", "value": "Dạ chúc mừng anh, gói cước ST90K đã được đăng ký thành công rồi ạ. Anh vui lòng tắt bật lại chế độ máy bay để cập nhật data nhé." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Gặp nhân viên tư vấn giúp tôi, tôi muốn chửi quản lý các người." },
+      { "from": "assistant", "value": "Dạ em rất xin lỗi nếu dịch vụ làm anh/chị không hài lòng. Em sẽ chuyển máy sang nhân viên CSKH để hỗ trợ anh/chị ngay ạ." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"transfer_to_staff\", \"arguments\": {}}</tool_call>" }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "system", "value": "Hỗ trợ tra cứu thông tin gói cước." },
+      { "from": "user", "value": "Gói V200B là gói gì vậy?" },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"get_package_info\", \"arguments\": {\"package_code\": \"V200B\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"name\": \"V200B\", \"price\": 200000, \"details\": \"8GB/ngày, miễn phí gọi nội mạng < 20 phút, 100 phút ngoại mạng.\"}" },
+      { "from": "assistant", "value": "Dạ gói V200B có giá 200.000đ/tháng. Anh/chị sẽ nhận được 8GB data mỗi ngày, miễn phí tất cả cuộc gọi nội mạng dưới 20 phút và có thêm 100 phút gọi ngoại mạng ạ." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Alo tổng đài à" },
+      { "from": "assistant", "value": "Dạ Viettel xin nghe ạ. Em có thể hỗ trợ gì cho anh/chị ạ?" },
+      { "from": "user", "value": "Anh muốn hỏi tiền cước tháng này sao cao thế, số anh 098123123." },
+      { "from": "assistant", "value": "Dạ anh chờ chút để em kiểm tra thông tin thuê bao nhé." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"get_customer_info\", \"arguments\": {\"phone_number\": \"098123123\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"customer_id\": \"KH_VIP\", \"current_charge\": 500000, \"detail\": \"Phát sinh cước data roaming\"}" },
+      { "from": "assistant", "value": "Dạ em kiểm tra thấy tháng này cước của anh là 500.000đ, chủ yếu do có phát sinh cước Data Roaming (chuyển vùng quốc tế) ạ." },
+      { "from": "user", "value": "Ủa anh có đi đâu đâu, khiếu nại giúp anh, vô lý quá." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"create_complaint_ticket\", \"arguments\": {\"customer_id\": \"KH_VIP\", \"issue_type\": \"Sai cước phí\", \"description\": \"Khách hàng khiếu nại cước Data Roaming dù không đi nước ngoài\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"status\": \"success\"}" },
+      { "from": "assistant", "value": "Dạ em đã ghi nhận khiếu nại của anh. Bộ phận tính cước sẽ rà soát và phản hồi lại anh trong 24h tới ạ." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Chào em, tư vấn cho anh lắp mạng wifi ở chung cư với." },
+      { "from": "assistant", "value": "Dạ chào anh. Để tư vấn gói cước chính xác nhất, anh cho em xin địa chỉ hoặc khu vực mình định lắp đặt không ạ?" },
+      { "from": "user", "value": "Anh ở khu vực Hà Nội, mã khách hàng cũ của anh là HN123456, xem có ưu đãi gì cho khách cũ không?" },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"get_available_promotions\", \"arguments\": {\"customer_id\": \"HN123456\"}}</tool_call>" },
+      { "from": "tool", "value": "[{\"code\": \"HOME_WIFI_2\", \"description\": \"Gói SuperNet2 tặng 2 tháng cước\"}]" },
+      { "from": "assistant", "value": "Dạ với khách hàng thân thiết HN123456, bên em đang có ưu đãi gói SuperNet2, tặng thêm 2 tháng cước khi đóng trước 6 tháng ạ. Anh thấy sao ạ?" },
+      { "from": "user", "value": "Gói đấy tốc độ thế nào?" },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"get_package_info\", \"arguments\": {\"package_code\": \"HOME_WIFI_2\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"speed\": \"150Mbps\", \"features\": \"Kèm 2 thiết bị Home Wifi Mesh\"}" },
+      { "from": "assistant", "value": "Dạ gói này tốc độ 150Mbps và được trang bị miễn phí 2 thiết bị Wifi Mesh giúp phủ sóng rộng khắp nhà ạ." },
+      { "from": "user", "value": "Tuyệt vời, đăng ký cho anh nhé." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"create_subscription\", \"arguments\": {\"customer_id\": \"HN123456\", \"package_code\": \"HOME_WIFI_2\"}}</tool_call>" }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Thôi anh không cần hỗ trợ nữa, chào em." },
+      { "from": "assistant", "value": "Dạ vâng, em chào anh ạ. Cảm ơn anh đã liên hệ Viettel Telecom." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"end_call\", \"arguments\": {}}</tool_call>" }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "system", "value": "Bạn là trợ lý ảo Viettel, hỗ trợ khách hàng ngắn gọn, súc tích." },
+      { "from": "user", "value": "Tra cước nóng số 0333444555." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"get_customer_info\", \"arguments\": {\"phone_number\": \"0333444555\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"name\": \"Lê Thị B\", \"debt\": 150000}" },
+      { "from": "assistant", "value": "Dạ số thuê bao 0333.444.555 của chị Lê Thị B đang nợ cước 150.000đ ạ." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Mạng nhà anh bị mất tín hiệu đèn đỏ lòm rồi, mã đường truyền T009988." },
+      { "from": "assistant", "value": "Dạ em kiểm tra ngay đây ạ. Tình trạng đèn đỏ thường là mất tín hiệu quang ạ." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"create_complaint_ticket\", \"arguments\": {\"customer_id\": \"T009988\", \"issue_type\": \"Mất kết nối\", \"description\": \"Modem báo đèn đỏ, mất tín hiệu quang\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"ticket_id\": \"NET_ERROR_001\"}" },
+      { "from": "assistant", "value": "Dạ em đã báo kỹ thuật khu vực rồi ạ. Mã phiếu là NET_ERROR_001, kỹ thuật sẽ qua xử lý trong sáng nay anh nhé." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Em ơi, gói cước nào rẻ nhất để duy trì sim nhỉ?" },
+      { "from": "assistant", "value": "Dạ để em xem danh sách gói cước cơ bản cho mình ạ." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"get_available_promotions\", \"arguments\": {}}</tool_call>" },
+      { "from": "tool", "value": "[{\"code\": \"TOM690\", \"name\": \"Tomato\", \"desc\": \"Không giới hạn thời gian sử dụng\"}]" },
+      { "from": "assistant", "value": "Dạ nếu chỉ để duy trì sim, anh có thể chuyển sang gói Tomato (TOM690). Gói này không mất phí thuê bao tháng, chỉ cần phát sinh cước trong vòng 60 ngày là được ạ." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Tôi muốn đăng ký gói V120 cho số 0987654321." },
+      { "from": "assistant", "value": "Dạ em thực hiện đăng ký ngay ạ." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"create_subscription\", \"arguments\": {\"customer_id\": \"0987654321\", \"package_code\": \"V120\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"status\": \"failed\", \"reason\": \"Tài khoản không đủ tiền\"}" },
+      { "from": "assistant", "value": "Dạ rất tiếc thao tác đăng ký chưa thành công do tài khoản chính của anh không đủ tiền ạ. Anh vui lòng nạp thêm và thử lại nhé." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Vấn đề này phức tạp quá, em nối máy cho người thật đi." },
+      { "from": "assistant", "value": "Dạ vâng, em sẽ chuyển cuộc gọi của anh đến tổng đài viên ngay đây ạ. Anh vui lòng giữ máy nhé." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"transfer_to_staff\", \"arguments\": {}}</tool_call>" }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Kiểm tra giúp anh gói cước ST150K có ưu đãi gì?" },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"get_package_info\", \"arguments\": {\"package_code\": \"ST150K\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"data\": \"3GB/ngày\", \"price\": 150000, \"feature\": \"Miễn phí xem TV360\"}" },
+      { "from": "assistant", "value": "Dạ gói ST150K giá 150.000đ/tháng sẽ có 3GB Data tốc độ cao mỗi ngày và được miễn phí xem truyền hình trên ứng dụng TV360 ạ." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Anh muốn huỷ gói cước đang dùng." },
+      { "from": "assistant", "value": "Dạ hiện tại em chỉ có thể hỗ trợ đăng ký hoặc kiểm tra gói cước. Để huỷ gói, em xin phép chuyển anh gặp nhân viên hỗ trợ trực tiếp ạ." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"transfer_to_staff\", \"arguments\": {}}</tool_call>" }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Cảm ơn em, anh hiểu rồi. Không cần gì nữa." },
+      { "from": "assistant", "value": "Dạ vâng, Viettel cảm ơn anh đã sử dụng dịch vụ. Chúc anh một ngày tốt lành ạ." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"end_call\", \"arguments\": {}}</tool_call>" }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "system", "value": "Bạn là trợ lý ảo chăm sóc khách hàng." },
+      { "from": "user", "value": "Sao mạng hôm nay chán thế, anh không vào được Facebook. Mã KH là A001122." },
+      { "from": "assistant", "value": "Dạ có thể do đường truyền quốc tế đang bị ảnh hưởng. Anh cho em xin phép tạo phiếu kiểm tra kỹ thuật cho mã A001122 nhé?" },
+      { "from": "user", "value": "Ừ tạo đi xem nào." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"create_complaint_ticket\", \"arguments\": {\"customer_id\": \"A001122\", \"issue_type\": \"Mạng chậm/Không truy cập được\", \"description\": \"Khách hàng báo không vào được Facebook\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"ticket_id\": \"FB_ISSUE_002\"}" },
+      { "from": "assistant", "value": "Dạ em đã tạo yêu cầu số FB_ISSUE_002 rồi ạ." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Cho anh đăng ký gói mạng rẻ nhất cho mã khách hàng C999888." },
+      { "from": "assistant", "value": "Dạ để em xem danh sách gói cước Internet hiện hành ạ." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"get_available_promotions\", \"arguments\": {\"customer_id\": \"C999888\"}}</tool_call>" },
+      { "from": "tool", "value": "[{\"code\": \"FAST2\", \"price\": 180000, \"desc\": \"100Mbps\"}]" },
+      { "from": "assistant", "value": "Dạ hiện gói tiết kiệm nhất là FAST2 tốc độ 100Mbps, giá khoảng 180.000đ/tháng ạ. Anh đồng ý đăng ký gói này không ạ?" },
+      { "from": "user", "value": "Ok chốt gói đấy." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"create_subscription\", \"arguments\": {\"customer_id\": \"C999888\", \"package_code\": \"FAST2\"}}</tool_call>" }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Số điện thoại tổng đài bên mình là gì nhỉ?" },
+      { "from": "assistant", "value": "Dạ tổng đài CSKH của Viettel là 198 (miễn phí) ạ. Anh cần em nối máy trực tiếp không ạ?" },
+      { "from": "user", "value": "Không cần đâu em." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"end_call\", \"arguments\": {}}</tool_call>" }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Tên chủ thuê bao số 0909000111 là ai thế?" },
+      { "from": "assistant", "value": "Dạ để em tra cứu thông tin ạ." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"get_customer_info\", \"arguments\": {\"phone_number\": \"0909000111\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"name\": \"Phạm Văn C\", \"reg_date\": \"01/01/2020\"}" },
+      { "from": "assistant", "value": "Dạ số thuê bao này đăng ký tên chính chủ là Phạm Văn C ạ." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Kiểm tra giúp chị xem số 0988888999 đang đứng tên ai?" },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"get_customer_info\", \"arguments\": {\"phone_number\": \"0988888999\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"name\": \"Công ty TNHH Một Thành Viên A\", \"type\": \"Doanh nghiệp\", \"status\": \"Active\"}" },
+      { "from": "assistant", "value": "Dạ số thuê bao 0988.888.999 đang đứng tên Công ty TNHH Một Thành Viên A, là thuê bao doanh nghiệp ạ." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Anh muốn đăng ký gói V120B cho số 0355666777." },
+      { "from": "assistant", "value": "Dạ để em thực hiện đăng ký gói V120B cho anh ngay ạ." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"create_subscription\", \"arguments\": {\"customer_id\": \"0355666777\", \"package_code\": \"V120B\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"status\": \"success\", \"expiry\": \"30/12/2025\"}" },
+      { "from": "assistant", "value": "Dạ đăng ký thành công rồi ạ. Gói cước có hạn sử dụng đến ngày 30/12/2025. Anh nhớ khởi động lại máy để sử dụng ưu đãi nhé." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Mạng WiFi nhà anh ở Cầu Giấy bị mất kết nối từ sáng đến giờ. Mã KH HNI112233." },
+      { "from": "assistant", "value": "Dạ em xin lỗi về sự cố này. Em sẽ báo kỹ thuật kiểm tra hạ tầng khu vực Cầu Giấy cho anh ạ." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"create_complaint_ticket\", \"arguments\": {\"customer_id\": \"HNI112233\", \"issue_type\": \"Mất kết nối diện rộng\", \"description\": \"Khách hàng khu vực Cầu Giấy báo mất mạng từ sáng\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"ticket_id\": \"TICKET_HN_005\"}" },
+      { "from": "assistant", "value": "Dạ em đã tạo phiếu báo hỏng số TICKET_HN_005. Kỹ thuật viên sẽ liên hệ anh trong vòng 30 phút nữa ạ." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Tư vấn cho anh gói cước Data nào tầm 70k thôi." },
+      { "from": "assistant", "value": "Dạ anh cho em xin số điện thoại để em xem mình được ưu đãi gói nào tầm giá đó nhé." },
+      { "from": "user", "value": "Số anh 0971112222." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"get_available_promotions\", \"arguments\": {\"customer_id\": \"0971112222\"}}</tool_call>" },
+      { "from": "tool", "value": "[{\"code\": \"ST70K\", \"price\": 70000, \"data\": \"500MB/ngày\"}, {\"code\": \"SD70\", \"price\": 70000, \"data\": \"1GB/ngày\"}]" },
+      { "from": "assistant", "value": "Dạ với giá 70.000đ, anh có thể đăng ký gói SD70 được 1GB/ngày (tổng 30GB/tháng) rất hời ạ. Gói ST70K cũ thì chỉ được 500MB thôi ạ." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Gói SD70 ưu đãi thế nào em nói rõ hơn được không?" },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"get_package_info\", \"arguments\": {\"package_code\": \"SD70\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"price\": 70000, \"data\": \"1GB/ngày\", \"cycle\": \"30 ngày\", \"over_limit\": \"Ngừng truy cập\"}" },
+      { "from": "assistant", "value": "Dạ gói SD70 giá 70.000đ/tháng, anh sẽ có 1GB tốc độ cao mỗi ngày. Khi dùng hết 1GB hệ thống sẽ ngắt kết nối để tránh phát sinh cước ngoài ý muốn ạ." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Thôi anh không đăng ký nữa đâu, cảm ơn nhé." },
+      { "from": "assistant", "value": "Dạ vâng, không sao ạ. Khi nào cần hỗ trợ anh cứ gọi lại cho Viettel nhé. Chào anh ạ." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"end_call\", \"arguments\": {}}</tool_call>" }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Cho anh gặp nhân viên, anh muốn hỏi thủ tục sang tên đổi chủ." },
+      { "from": "assistant", "value": "Dạ thủ tục này cần ra cửa hàng, nhưng để được hướng dẫn giấy tờ cụ thể, em xin chuyển máy tới nhân viên tư vấn ạ." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"transfer_to_staff\", \"arguments\": {}}</tool_call>" }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Tại sao tài khoản của tôi bị trừ 5000đ hôm nay? Số 0969123456." },
+      { "from": "assistant", "value": "Dạ anh chờ em tra cứu lịch sử trừ cước nhé." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"get_customer_info\", \"arguments\": {\"phone_number\": \"0969123456\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"last_transaction\": \"-5000 VND\", \"service\": \"Dịch vụ Nhạc chờ Imuzik\"}" },
+      { "from": "assistant", "value": "Dạ hệ thống ghi nhận thuê bao của anh bị trừ 5.000đ phí gia hạn dịch vụ nhạc chờ Imuzik hàng tháng ạ." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Tôi có đăng ký nhạc chờ bao giờ đâu? Huỷ ngay và hoàn tiền cho tôi." },
+      { "from": "assistant", "value": "Dạ em xin lỗi vì sự nhầm lẫn này. Em sẽ tạo phiếu khiếu nại để bộ phận dịch vụ GTGT kiểm tra và xử lý hoàn tiền cho anh ạ." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"create_complaint_ticket\", \"arguments\": {\"customer_id\": \"0969123456\", \"issue_type\": \"Trừ cước sai\", \"description\": \"Khách hàng khiếu nại bị trừ tiền nhạc chờ Imuzik không đăng ký, yêu cầu hoàn tiền\"}}</tool_call>" }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Gói cước FTTH FAST3 giá bao nhiêu?" },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"get_package_info\", \"arguments\": {\"package_code\": \"FAST3\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"price\": 220000, \"speed\": \"250Mbps\", \"location\": \"Ngoại thành\"}" },
+      { "from": "assistant", "value": "Dạ gói Internet FAST3 có giá khoảng 220.000đ/tháng, tốc độ lên tới 250Mbps, áp dụng ưu đãi cho khu vực ngoại thành ạ." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Alo" },
+      { "from": "assistant", "value": "Dạ Viettel nghe ạ. Anh/chị cần hỗ trợ gì không ạ?" },
+      { "from": "user", "value": "Nhầm số rồi." },
+      { "from": "assistant", "value": "Dạ vâng ạ, em chào anh/chị." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"end_call\", \"arguments\": {}}</tool_call>" }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Đăng ký giúp anh gói SD135 cho số 0868686868." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"create_subscription\", \"arguments\": {\"customer_id\": \"0868686868\", \"package_code\": \"SD135\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"status\": \"success\"}" },
+      { "from": "assistant", "value": "Dạ đăng ký thành công gói SD135. Anh có 5GB data/ngày và miễn phí xem TV360 ạ." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Mạng 4G hôm nay chán quá, load facebook không nổi. Số 0333999888." },
+      { "from": "assistant", "value": "Dạ để em ghi nhận tình trạng sóng tại khu vực của anh ạ." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"create_complaint_ticket\", \"arguments\": {\"customer_id\": \"0333999888\", \"issue_type\": \"Mạng di động yếu\", \"description\": \"Sóng 4G yếu, không truy cập được Facebook\"}}</tool_call>" }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Kiểm tra tài khoản chính số 0912345678." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"get_customer_info\", \"arguments\": {\"phone_number\": \"0912345678\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"balance\": 2300, \"expiry\": \"15/05/2025\"}" },
+      { "from": "assistant", "value": "Dạ tài khoản chính của thuê bao 0912.345.678 còn 2.300đ và hạn sử dụng đến ngày 15/05/2025 ạ." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Tư vấn lắp mạng cho doanh nghiệp." },
+      { "from": "assistant", "value": "Dạ với khách hàng doanh nghiệp bên em có các gói Leased Line và FTTH Pro. Em xin phép nối máy tới nhân viên kinh doanh khách hàng doanh nghiệp (KHDN) để tư vấn báo giá chi tiết ạ." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"transfer_to_staff\", \"arguments\": {}}</tool_call>" }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Gói cước V150Z là gì?" },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"get_package_info\", \"arguments\": {\"package_code\": \"V150Z\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"data\": \"6GB/ngày\", \"zone\": \"Chỉ dùng tại TPHCM, Cần Thơ...\", \"price\": 120000}" },
+      { "from": "assistant", "value": "Dạ gói V150Z (thường có giá 120k-150k tuỳ thời điểm) ưu đãi 6GB/ngày nhưng chỉ áp dụng sử dụng data trong khu vực đăng ký (TP.HCM, Cần Thơ, Đà Nẵng...) thôi anh nhé. Ra khỏi tỉnh sẽ bị tính cước data ạ." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Chào em" },
+      { "from": "assistant", "value": "Dạ Viettel xin chào. Em là trợ lý ảo, em có thể giúp gì cho anh/chị ạ?" }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Đăng ký gói MESH2 cho mã khách hàng V009900." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"create_subscription\", \"arguments\": {\"customer_id\": \"V009900\", \"package_code\": \"MESH2\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"status\": \"success\", \"note\": \"Kỹ thuật sẽ liên hệ lắp đặt thiết bị Mesh\"}" },
+      { "from": "assistant", "value": "Dạ em đã tạo yêu cầu nâng cấp lên gói MESH2. Kỹ thuật viên sẽ liên hệ anh để lắp đặt thêm thiết bị Wifi Mesh phụ giúp phủ sóng rộng hơn ạ." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Anh muốn kiểm tra xem số 0989123123 có đủ điều kiện ứng tiền không?" },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"get_customer_info\", \"arguments\": {\"phone_number\": \"0989123123\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"credit_score\": \"Low\", \"can_advance\": false}" },
+      { "from": "assistant", "value": "Dạ em kiểm tra thấy thuê bao 0989.123.123 chưa đủ điều kiện ứng tiền qua dịch vụ Airtime Credit ạ (do mức tiêu dùng hoặc thời gian kích hoạt chưa đủ)." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Cục modem nhà anh bị cháy khét lẹt rồi. Mã T001234." },
+      { "from": "assistant", "value": "Dạ nguy hiểm quá ạ! Anh vui lòng ngắt điện thiết bị ngay. Em báo kỹ thuật mang thiết bị mới qua thay thế khẩn cấp cho anh ạ." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"create_complaint_ticket\", \"arguments\": {\"customer_id\": \"T001234\", \"issue_type\": \"Hỏng thiết bị\", \"description\": \"Modem bị cháy, yêu cầu thay thế khẩn cấp\"}}</tool_call>" }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Cho anh hỏi số tổng đài báo hỏng mạng là số nào?" },
+      { "from": "assistant", "value": "Dạ anh có thể gọi tổng đài kỹ thuật 18008119 (miễn phí) ạ. Hoặc anh báo luôn cho em tình trạng để em xử lý giúp anh nhé?" },
+      { "from": "user", "value": "À thôi để anh gọi 18008119." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"end_call\", \"arguments\": {}}</tool_call>" }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Sim anh bị khoá 1 chiều rồi, số 0977777777." },
+      { "from": "assistant", "value": "Dạ chắc do mình chưa thanh toán cước hoặc hết hạn sử dụng ạ. Để em kiểm tra trạng thái nhé." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"get_customer_info\", \"arguments\": {\"phone_number\": \"0977777777\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"status\": \"Locked_1_way\", \"reason\": \"Nợ cước\", \"debt\": 200000}" },
+      { "from": "assistant", "value": "Dạ thuê bao đang bị khoá 1 chiều do còn nợ cước 200.000đ ạ. Anh vui lòng thanh toán để được mở lại chiều gọi đi nhé." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Tôi muốn khiếu nại về thái độ nhân viên tại cửa hàng." },
+      { "from": "assistant", "value": "Dạ Viettel thành thật xin lỗi anh về trải nghiệm không tốt này. Em xin chuyển cuộc gọi đến cấp quản lý CSKH để lắng nghe và xử lý phản ánh của anh ạ." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"transfer_to_staff\", \"arguments\": {}}</tool_call>" }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Gói 1N là gói gì?" },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"get_package_info\", \"arguments\": {\"package_code\": \"1N\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"price\": 10000, \"data\": \"5GB\", \"voice\": \"Miễn phí nội mạng\", \"validity\": \"24h\"}" },
+      { "from": "assistant", "value": "Dạ gói 1N giá 10.000đ/ngày. Anh sẽ có 5GB data tốc độ cao, miễn phí gọi nội mạng dưới 20 phút và 5 phút ngoại mạng dùng trong 24h ạ." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Đăng ký gói 1N cho số 0399998888." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"create_subscription\", \"arguments\": {\"customer_id\": \"0399998888\", \"package_code\": \"1N\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"status\": \"success\"}" },
+      { "from": "assistant", "value": "Dạ đã đăng ký thành công gói ngày 1N cho thuê bao 0399.998.888 ạ." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Cảm ơn nhé, tạm biệt." },
+      { "from": "assistant", "value": "Dạ cảm ơn anh đã tin dùng Viettel. Chào anh ạ." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"end_call\", \"arguments\": {}}</tool_call>" }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Kiểm tra xem số 0981112222 dùng gói trả sau nào?" },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"get_customer_info\", \"arguments\": {\"phone_number\": \"0981112222\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"package\": \"V200 Basic\", \"payment_method\": \"Thu tại nhà\"}" },
+      { "from": "assistant", "value": "Dạ số thuê bao đang dùng gói trả sau V200 Basic và hình thức thanh toán là thu cước tại nhà ạ." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Anh muốn đổi mật khẩu Wifi thì làm thế nào?" },
+      { "from": "assistant", "value": "Dạ anh có thể đổi trực tiếp trên ứng dụng My Viettel. Hoặc nếu anh không rành, em có thể tạo phiếu để kỹ thuật viên gọi hướng dẫn hoặc qua hỗ trợ anh ạ?" },
+      { "from": "user", "value": "Thôi để anh tự mò trên app." },
+      { "from": "assistant", "value": "Dạ vâng, mục đổi mật khẩu nằm ở phần Quản lý Modem trên app My Viettel ạ. Chúc anh thao tác thành công." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"end_call\", \"arguments\": {}}</tool_call>" }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Có gói nào gọi ngoại mạng rẻ không em? Mã KH 0388887777." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"get_available_promotions\", \"arguments\": {\"customer_id\": \"0388887777\"}}</tool_call>" },
+      { "from": "tool", "value": "[{\"code\": \"MP50X\", \"desc\": \"Miễn phí 500 phút gọi nội mạng\"}, {\"code\": \"V50C\", \"desc\": \"10 phút gọi ngoại mạng\"}]" },
+      { "from": "assistant", "value": "Dạ hiện số của anh không có gói chuyên gọi ngoại mạng nhiều. Em thấy có gói V50C (50k/tháng) tặng 10 phút ngoại mạng thôi ạ. Anh có muốn em chuyển sang nhân viên để tìm gói khác kỹ hơn không?" },
+      { "from": "user", "value": "Ừ chuyển máy đi." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"transfer_to_staff\", \"arguments\": {}}</tool_call>" }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Mạng nhà anh dùng gói FAST3 mà test tốc độ chỉ được 20Mbps. Mã HNI555666." },
+      { "from": "assistant", "value": "Dạ tốc độ như vậy là thấp bất thường so với gói FAST3 (250Mbps) ạ. Em tạo phiếu kiểm tra kỹ thuật gấp cho anh nhé." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"create_complaint_ticket\", \"arguments\": {\"customer_id\": \"HNI555666\", \"issue_type\": \"Tốc độ thấp\", \"description\": \"Khách hàng phản ánh speedtest chỉ được 20Mbps trên gói FAST3\"}}</tool_call>" }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Tôi muốn huỷ dịch vụ nhạc chờ." },
+      { "from": "assistant", "value": "Dạ để huỷ nhạc chờ, anh soạn tin HUY gửi 1221 ạ. Em trợ lý ảo hiện chưa có quyền huỷ trực tiếp dịch vụ này trên hệ thống." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Check gói cước TRE60." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"get_package_info\", \"arguments\": {\"package_code\": \"TRE60\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"price\": 60000, \"target\": \"Học sinh, sinh viên\", \"data\": \"2GB/ngày\"}" },
+      { "from": "assistant", "value": "Dạ TRE60 là gói ưu đãi dành riêng cho Học sinh - Sinh viên, giá 60.000đ/tháng có 2GB data/ngày ạ." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Đăng ký TRE60 cho số 0962223333." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"create_subscription\", \"arguments\": {\"customer_id\": \"0962223333\", \"package_code\": \"TRE60\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"status\": \"failed\", \"reason\": \"Thuê bao không thuộc đối tượng\"}" },
+      { "from": "assistant", "value": "Dạ rất tiếc thuê bao này không phải là Sim Sinh viên/Học sinh nên không đăng ký được gói TRE60 ạ." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Em ơi anh nạp tiền rồi mà sao chưa có tin nhắn báo về? Số 0988777666." },
+      { "from": "assistant", "value": "Dạ để em kiểm tra số dư thực tế trên hệ thống xem tiền đã vào chưa ạ." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"get_customer_info\", \"arguments\": {\"phone_number\": \"0988777666\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"balance\": 50000, \"last_topup\": \"Just now\"}" },
+      { "from": "assistant", "value": "Dạ tiền đã vào tài khoản rồi ạ (Số dư 50.000đ). Chắc do tin nhắn báo về chậm thôi anh yên tâm nhé." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Anh muốn lắp camera Viettel thì liên hệ ai?" },
+      { "from": "assistant", "value": "Dạ Viettel có dịch vụ Home Camera rất tốt ạ. Em sẽ chuyển thông tin của anh cho nhân viên kinh doanh khu vực liên hệ tư vấn lắp đặt nhé?" },
+      { "from": "user", "value": "Ừ báo họ gọi lại cho anh." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"transfer_to_staff\", \"arguments\": {}}</tool_call>" }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Kiểm tra cho anh xem mã KH T008888 đang dùng gói mạng gì?" },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"get_customer_info\", \"arguments\": {\"phone_number\": \"T008888\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"package\": \"Net2Plus\", \"speed\": \"80Mbps\"}" },
+      { "from": "assistant", "value": "Dạ mã khách hàng T008888 đang sử dụng gói Net2Plus tốc độ 80Mbps ạ." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Nâng cấp cho anh lên gói STAR1 nhé." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"create_subscription\", \"arguments\": {\"customer_id\": \"T008888\", \"package_code\": \"STAR1\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"status\": \"success\"}" },
+      { "from": "assistant", "value": "Dạ đã ghi nhận yêu cầu nâng cấp lên gói STAR1. Gói cước mới sẽ có hiệu lực từ đầu tháng sau hoặc ngay sau khi kỹ thuật hoàn tất cấu hình ạ." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Dạ em cảm ơn." },
+      { "from": "assistant", "value": "Dạ không có gì ạ. Chúc anh một ngày vui vẻ." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"end_call\", \"arguments\": {}}</tool_call>" }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Sao gọi lên tổng đài mãi không được thế?" },
+      { "from": "assistant", "value": "Dạ có thể do đường dây đang bận ạ. Anh cứ nói yêu cầu với em, em là trợ lý ảo có thể xử lý hầu hết các vấn đề như đăng ký gói, báo hỏng mạng ạ." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Anh muốn phản ánh về việc nhân viên thu cước thu sai tiền. Mã KH HNI123123." },
+      { "from": "assistant", "value": "Dạ em xin lỗi vì sự cố này. Em sẽ lập phiếu khiếu nại ngay." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"create_complaint_ticket\", \"arguments\": {\"customer_id\": \"HNI123123\", \"issue_type\": \"Thái độ/Thu cước sai\", \"description\": \"Khách hàng phản ánh nhân viên thu cước thu số tiền không đúng hoá đơn\"}}</tool_call>" }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Gói UMAX50N còn đăng ký được không?" },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"get_package_info\", \"arguments\": {\"package_code\": \"UMAX50N\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"status\": \"Ngừng đăng ký mới\", \"desc\": \"Chỉ gia hạn cho thuê bao cũ\"}" },
+      { "from": "assistant", "value": "Dạ gói UMAX50N hiện đã ngừng đăng ký mới, chỉ áp dụng gia hạn cho các thuê bao đang sử dụng thôi ạ. Anh tham khảo sang các gói data mới như SD70, SD90 nhé." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Số 0366667777 có nợ cước không em?" },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"get_customer_info\", \"arguments\": {\"phone_number\": \"0366667777\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"debt\": 0, \"balance\": 10000}" },
+      { "from": "assistant", "value": "Dạ số thuê bao này hiện không nợ cước và tài khoản còn 10.000đ ạ." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Tạm biệt nhé." },
+      { "from": "assistant", "value": "Dạ chào tạm biệt anh. Hẹn gặp lại ạ." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"end_call\", \"arguments\": {}}</tool_call>" }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Anh muốn chuyển đổi sang trả sau." },
+      { "from": "assistant", "value": "Dạ để chuyển sang trả sau anh cần mang CMND/CCCD ra cửa hàng Viettel gần nhất để ký hợp đồng ạ. Em có thể hỗ trợ gì khác không ạ?" }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Mạng chậm, mã V001100." },
+      { "from": "assistant", "value": "Dạ em báo kỹ thuật kiểm tra ngay cho mã V001100 ạ." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"create_complaint_ticket\", \"arguments\": {\"customer_id\": \"V001100\", \"issue_type\": \"Mạng chậm\", \"description\": \"Khách hàng báo mạng chậm\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"ticket_id\": \"AUTO_009\"}" },
+      { "from": "assistant", "value": "Dạ đã tạo phiếu AUTO_009 xong ạ." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Gói cước nào xem TikTok miễn phí?" },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"get_available_promotions\", \"arguments\": {}}</tool_call>" },
+      { "from": "tool", "value": "[{\"code\": \"ST70K\", \"desc\": \"Free Data TikTok\"}, {\"code\": \"TRE90\", \"desc\": \"Free Data TikTok\"}]" },
+      { "from": "assistant", "value": "Dạ các gói như ST70K hoặc TRE90 đều có ưu đãi miễn phí 100% data khi truy cập ứng dụng TikTok ạ." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Đăng ký ST70K cho số 0977888999." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"create_subscription\", \"arguments\": {\"customer_id\": \"0977888999\", \"package_code\": \"ST70K\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"status\": \"success\"}" },
+      { "from": "assistant", "value": "Dạ đăng ký thành công gói ST70K. Anh có thể lướt TikTok thả ga không lo tốn dung lượng rồi ạ." }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Thôi anh bận rồi, nói chuyện sau nhé." },
+      { "from": "assistant", "value": "Dạ vâng anh cứ làm việc đi ạ. Em chào anh." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"end_call\", \"arguments\": {}}</tool_call>" }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Tôi là người nước ngoài, có nhân viên biết tiếng Anh không?" },
+      { "from": "assistant", "value": "Yes, please wait a moment. I will transfer you to an English-speaking support agent." },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"transfer_to_staff\", \"arguments\": {}}</tool_call>" }
+    ]
+  },
+  {
+    "conversations": [
+      { "from": "user", "value": "Gói SUN1 là gì?" },
+      { "from": "assistant", "value": "<tool_call>{\"name\": \"get_package_info\", \"arguments\": {\"package_code\": \"SUN1\"}}</tool_call>" },
+      { "from": "tool", "value": "{\"price\": 180000, \"speed\": \"150Mbps\", \"feature\": \"Internet đơn lẻ\"}" },
+      { "from": "assistant", "value": "Dạ SUN1 là gói cước Internet cáp quang giá khoảng 180.000đ, tốc độ 150Mbps (không đi kèm thiết bị Wifi Mesh) ạ." }
+    ]
+  }
+]
